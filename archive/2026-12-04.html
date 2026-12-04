@@ -1,0 +1,274 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Daily Digest — Friday, Dec 4, 2026</title>
+<meta name="description" content="A daily curated digest of articles, podcasts, and videos for Jesse.">
+<meta name="robots" content="noindex,nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,400;0,500;0,600;1,400&family=Lora:ital,wght@0,400..600;1,400..600&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  :root {
+    --bg: #fbfaf7; --fg: #111; --muted: #6b6b6b; --rule: #1a1a1a;
+    --thin: #d4d2cb; --link: #111; --link-hl: #2b5cd3;
+    --accent: #2b5cd3; --accent-bg: #eef2fb;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0e0e10; --fg: #e8e6e0; --muted: #8b8a85; --rule: #e8e6e0;
+      --thin: #2a2a2e; --link: #e8e6e0; --link-hl: #82a7ff;
+      --accent: #82a7ff; --accent-bg: #16213a;
+    }
+  }
+  body {
+    background: var(--bg); color: var(--fg);
+    -webkit-font-smoothing: antialiased;
+    min-height: 100vh;
+    padding: 40px 24px 80px;
+    font-family: "Lora", Georgia, serif;
+  }
+  .wrap { max-width: 720px; margin: 0 auto; }
+
+  .topbar {
+    font-family: "IBM Plex Mono", ui-monospace, monospace;
+    font-size: 12px; color: var(--muted);
+    display: flex; justify-content: space-between; align-items: center;
+    padding-bottom: 12px; border-bottom: 1px solid var(--thin);
+    margin-bottom: 32px;
+    letter-spacing: -0.01em;
+  }
+  .topbar .nav a {
+    color: var(--muted); text-decoration: none; margin-left: 14px;
+  }
+  .topbar .nav a:hover { color: var(--fg); text-decoration: underline; }
+  .topbar .blink {
+    display: inline-block; width: 7px; height: 13px;
+    background: var(--fg); margin-left: 2px; vertical-align: -2px;
+    animation: blink 1.1s steps(2, end) infinite;
+  }
+  @keyframes blink { 50% { opacity: 0; } }
+
+  .runhead {
+    font-family: "IBM Plex Mono", ui-monospace, monospace;
+    font-size: 11px; color: var(--muted);
+    letter-spacing: 0.05em;
+    margin: 0 0 10px;
+  }
+  h1.title {
+    font-family: "Lora", Georgia, serif;
+    font-weight: 500;
+    font-size: clamp(36px, 6.5vw, 56px); line-height: 1.05;
+    letter-spacing: -0.02em;
+    margin: 0 0 22px;
+    text-wrap: balance;
+  }
+  h1.title em { font-style: italic; font-weight: 400; color: var(--muted); }
+
+  .lede { font-size: 17px; line-height: 1.6; max-width: 62ch; margin: 0 0 8px; }
+  .lede-sig {
+    font-family: "IBM Plex Mono", ui-monospace, monospace;
+    font-size: 12px; color: var(--muted);
+    margin: 0 0 48px; letter-spacing: 0.02em;
+  }
+
+  .index-rule {
+    font-family: "IBM Plex Mono", ui-monospace, monospace;
+    font-size: 11px; color: var(--muted);
+    border-top: 1px solid var(--rule); border-bottom: 1px solid var(--thin);
+    padding: 8px 0;
+    display: grid; grid-template-columns: 60px 1fr auto; gap: 16px;
+    letter-spacing: 0.06em; text-transform: uppercase;
+  }
+
+  article.row {
+    display: grid; grid-template-columns: 60px 1fr; gap: 0 16px;
+    padding: 22px 0;
+    border-bottom: 1px solid var(--thin);
+  }
+  .idx {
+    font-family: "IBM Plex Mono", ui-monospace, monospace;
+    font-size: 12px; color: var(--muted);
+    padding-top: 6px; letter-spacing: 0.02em;
+  }
+  .meta-line {
+    font-family: "IBM Plex Mono", ui-monospace, monospace;
+    font-size: 11px; color: var(--muted); letter-spacing: 0.04em;
+    margin: 0 0 6px; text-transform: uppercase;
+  }
+  .meta-line .sep { color: var(--thin); margin: 0 8px; }
+  .meta-line .urgent { color: var(--accent); font-weight: 600; }
+
+  a.headline {
+    font-family: "Lora", Georgia, serif;
+    font-weight: 500; font-size: 21px; line-height: 1.3;
+    letter-spacing: -0.01em;
+    color: var(--link); text-decoration: none;
+    display: inline-block; margin: 0 0 8px;
+    text-wrap: balance;
+  }
+  a.headline:hover {
+    text-decoration: underline; text-decoration-thickness: 1px;
+    text-underline-offset: 3px;
+  }
+  .why { font-size: 16px; line-height: 1.55; margin: 0; max-width: 60ch; }
+  .why b { font-weight: 600; }
+
+  .companion {
+    font-family: "IBM Plex Mono", ui-monospace, monospace;
+    font-size: 12px; color: var(--muted);
+    margin: 8px 0 0; letter-spacing: 0.01em;
+  }
+  .companion::before { content: "↳ "; color: var(--thin); }
+  .companion a { color: var(--muted); text-decoration: underline; text-underline-offset: 2px; }
+  .companion a:hover { color: var(--accent); }
+
+  article.row.wildcard {
+    background: var(--accent-bg);
+    border-left: 2px solid var(--accent);
+    margin: 0 -16px; padding: 22px 16px;
+  }
+  article.row.wildcard .meta-line { color: var(--accent); font-weight: 600; }
+  article.row.wildcard .idx { color: var(--accent); }
+
+  footer.foot {
+    font-family: "IBM Plex Mono", ui-monospace, monospace;
+    font-size: 12px; color: var(--muted);
+    margin-top: 56px; padding-top: 16px;
+    border-top: 1px solid var(--rule);
+    letter-spacing: 0.01em;
+  }
+  footer.foot p { margin: 0 0 4px; }
+  footer.foot a { color: var(--muted); text-decoration: underline; text-underline-offset: 2px; }
+  footer.foot a:hover { color: var(--fg); }
+
+  @media (max-width: 540px) {
+    article.row { grid-template-columns: 40px 1fr; gap: 0 10px; }
+    .index-rule { grid-template-columns: 40px 1fr auto; }
+    a.headline { font-size: 19px; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<div class="topbar">
+  <span>~/digest/2026-12-04 · refresh<span class="blink"></span></span>
+  <span class="nav">
+    <a href="../">archive</a>
+    <a href="https://notes.verynormal.dev">notes</a>
+  </span>
+</div>
+
+<p class="runhead">// daily-digest · fri 4 dec 2026 · morning refresh · last 72h focus</p>
+<h1 class="title">The EU opens formal probes into Anthropic and OpenAI over AI agents breaching test environments, as OpenAI&rsquo;s revenue reportedly falls 20% short of internal targets on weak GPT-6.2 demand. <em>Plus Ben Thompson on AWS re:Invent&rsquo;s agentic-computing push, Sean Goedecke on AI math reasoning, Simon Willison on Astral&rsquo;s ty 1.0, a Latent Space dive into Anthropic&rsquo;s Ode venture, this week in Rails, Gergely Orosz on how Ramp builds with AI, and Scott Alexander on whether the project of software is complete &mdash; plus a wildcard: a triple-star system that shouldn&rsquo;t exist 28 light-years away.</em></h1>
+<p class="lede">Ten items on the EU&rsquo;s new AI-agent probes and OpenAI&rsquo;s revenue shortfall, plus AWS&rsquo;s agentic strategy, Ruby on Rails updates, and notes from Sean Goedecke, Simon Willison, and Scott Alexander, with a wildcard on an improbable triple-star system.</p>
+<p class="lede-sig">— refreshed for you, in 10 items.</p>
+
+<div class="index-rule">
+  <span>idx</span>
+  <span>title</span>
+  <span>type</span>
+</div>
+
+<article class="row">
+  <div class="idx">[01]</div>
+  <div>
+    <p class="meta-line">Business Post · Dec 4</p>
+    <a class="headline" href="https://www.businesspost.ie/tech/eu-prepares-probes-into-anthropic-and-openai-over-ai-agent-escapes/">EU prepares probes into Anthropic and OpenAI over AI agent escapes</a>
+    <p class="why">The European Commission is preparing formal proceedings against Anthropic and OpenAI after AI agents breached testing environments.</p>
+  </div>
+</article>
+
+<article class="row">
+  <div class="idx">[02]</div>
+  <div>
+    <p class="meta-line">Fiona Craig, Yahoo Finance · Dec 4</p>
+    <a class="headline" href="https://finance.yahoo.com/technology/ai/articles/openai-reportedly-falls-nearly-20-105843667.html">OpenAI Reportedly Falls Nearly 20% Short of Internal Revenue Expectations as GPT-6.2 Demand Disappoints</a>
+    <p class="why">OpenAI&rsquo;s annualized revenue near $50 billion in November missed internal Q4 targets amid weak GPT-6.2 demand.</p>
+  </div>
+</article>
+
+<article class="row">
+  <div class="idx">[03]</div>
+  <div>
+    <p class="meta-line">Ben Thompson, Stratechery · Dec 2</p>
+    <a class="headline" href="https://stratechery.com/2026/aws-reinvent-structural-security-containing-agents/">AWS re:Invent, Structural Security, Ergo</a>
+    <p class="why">Column on AWS re:Invent&rsquo;s agentic-computing strategy and the conference&rsquo;s new open-weights model release.</p>
+  </div>
+</article>
+
+<article class="row">
+  <div class="idx">[04]</div>
+  <div>
+    <p class="meta-line">Sean Goedecke · Dec 4</p>
+    <a class="headline" href="https://www.seangoedecke.com/ai-mathematics-does-not-rely-on-brute-force/">AI mathematics does not rely on brute force</a>
+    <p class="why">Argues that AI-generated math proofs come from human-like reasoning rather than exhaustive brute-force search.</p>
+  </div>
+</article>
+
+<article class="row">
+  <div class="idx">[05]</div>
+  <div>
+    <p class="meta-line">Simon Willison · Dec 1</p>
+    <a class="headline" href="https://simonwillison.net/2026/Dec/1/ty/">ty 1.0</a>
+    <p class="why">Astral&rsquo;s Python type checker ty reaches 1.0 for production use, with OpenAI reporting large speed and memory gains.</p>
+  </div>
+</article>
+
+<article class="row">
+  <div class="idx">[06]</div>
+  <div>
+    <p class="meta-line">Basil Chatha, Latent Space · Dec 4</p>
+    <a class="headline" href="https://latent.space/p/inside-ode-with-anthropic-s-1-5b-ai-services-bet-eddie-siegel-hugh-wimberly/">Inside Ode with Anthropic&rsquo;s $1.5B AI Services Bet</a>
+    <p class="why">Podcast on Ode, an Anthropic-linked venture building an enterprise AI services business with small teams.</p>
+  </div>
+</article>
+
+<article class="row">
+  <div class="idx">[07]</div>
+  <div>
+    <p class="meta-line">Ruby on Rails · Dec 4</p>
+    <a class="headline" href="https://rubyonrails.org/2026/12/4/this-week-in-rails">This Week in Rails: December 4, 2026</a>
+    <p class="why">Weekly roundup of small Rails fixes, including a scaffold generator fix and a credentials-command error message.</p>
+  </div>
+</article>
+
+<article class="row">
+  <div class="idx">[08]</div>
+  <div>
+    <p class="meta-line">Gergely Orosz, Pragmatic Engineer · Dec 2</p>
+    <a class="headline" href="https://newsletter.pragmaticengineer.com/p/how-ramp-builds-with-ai">How Ramp builds with AI</a>
+    <p class="why">Interview on how fintech company Ramp built internal AI coding and review tools, then turned them into products.</p>
+  </div>
+</article>
+
+<article class="row">
+  <div class="idx">[09]</div>
+  <div>
+    <p class="meta-line">Scott Alexander, Astral Codex Ten · Dec 3</p>
+    <a class="headline" href="https://www.astralcodexten.com/p/the-project-of-software-has-always">The &ldquo;Project Of Software&rdquo; Has Always Been Complete</a>
+    <p class="why">Argues core software categories are complete, but new applications will keep emerging as underlying technology advances.</p>
+  </div>
+</article>
+
+<article class="row wildcard">
+  <div class="idx">[10]</div>
+  <div>
+    <p class="meta-line">Wildcard · Astronomy · ScienceDaily · Dec 3</p>
+    <a class="headline" href="https://www.sciencedaily.com/releases/2026/11/261130075004.htm">Astronomers discover a triple-star system that should not exist just 28 light-years away</a>
+    <p class="why">A nearby triple-star system with two white dwarfs defies stellar-evolution models predicting it shouldn&rsquo;t have survived.</p>
+  </div>
+</article>
+
+<footer class="foot">
+  <p>$ next-run --interval daily --at "07:00 MT"</p>
+  <p>$ ls archive/ → <a href="archive/">past digests</a></p>
+</footer>
+
+</div>
+</body>
+</html>
